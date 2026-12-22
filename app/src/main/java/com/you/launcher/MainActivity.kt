@@ -1,7 +1,6 @@
 package com.you.launcher
 
 import android.app.Activity
-import android.app.WallpaperManager
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
@@ -9,8 +8,6 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
-import android.view.WindowManager
 import android.widget.EditText
 import android.widget.GridLayout
 import android.widget.LinearLayout
@@ -99,7 +96,7 @@ class MainActivity : Activity() {
             setHintTextColor(muted)
             setTextColor(Color.WHITE)
             textSize = 14f
-            singleLine = true
+            setSingleLine(true)
             setPadding(dp(17), 0, dp(17), 0)
             background = rounded(panel, 18)
             setCompoundDrawablesWithIntrinsicBounds(android.R.drawable.ic_menu_search, 0, 0, 0)
@@ -153,7 +150,7 @@ class MainActivity : Activity() {
         if (!::grid.isInitialized) return
         grid.removeAllViews()
         val filtered = apps.filter { it.label.contains(query.trim(), true) }
-        val width = (resources.displayMetrics.widthPixels - dp(44)) / 4
+        val cellWidth = (resources.displayMetrics.widthPixels - dp(44)) / 4
         filtered.forEach { app ->
             val item = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -181,8 +178,8 @@ class MainActivity : Activity() {
             }
             item.addView(label, LinearLayout.LayoutParams(-1, -2))
             grid.addView(item, GridLayout.LayoutParams().apply {
-                width = width
-                height = dp(92)
+                this.width = cellWidth
+                this.height = dp(92)
             })
         }
         if (filtered.isEmpty()) {
